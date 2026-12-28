@@ -23,6 +23,16 @@ app.use(
 )
 app.use(express.json())
 
+
+// Root Route
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Welcome to Sweet Cravings Bakery API!',
+    status: 'Server is running'
+  })
+})
+
 // Routes
 app.use('/api/health', healthRoutes)
 app.use('/api/auth', authRoutes)
